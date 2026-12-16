@@ -434,7 +434,7 @@ static int ci_tcp_setsockopt_lk(citp_socket* ep, ci_fd_t fd, int level,
       break;
 
     case TCP_KEEPCNT:
-      if( *(int*)optval < 1 || *(int*)optval > CI_MAX_TCP_KEEPINTVL ) {
+      if( *(int*)optval < 1 || *(int*)optval > CI_MAX_TCP_KEEPCNT ) {
         rc = -EINVAL;
         goto fail_inval;
       }
