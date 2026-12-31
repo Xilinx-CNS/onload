@@ -331,6 +331,11 @@ static int efxdp_ef_eventq_poll(ef_vi* vi, ef_event* evs, int evs_len)
       ef_vi_rxq_state* qs = &vi->ep_state->rxq;
       struct xdp_desc* dq = RING_DESC(vi, rx);
 
+      /* Read barrier needed to ensure the descriptors aren't read before the
+       * producer index which covers them.  Without it weakly-ordered CPUs,
+       * e.g. aarch64, can return stale descriptors. */
+      ci_rmb();
+
       do {
         unsigned desc_i = qs->removed++ & q->mask;
 
